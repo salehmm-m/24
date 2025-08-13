@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین حساب پمپ و فیلتر استخر</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #e8f5e9; margin: 20px; direction: rtl; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2e7d32; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+        input[type="number"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .results { margin-top: 30px; padding: 20px; background-color: #f7e9f8; border-left: 5px solid #6a1b9a; border-radius: 5px; }
+        .results h2 { color: #4a148c; }
+        .results p { margin-bottom: 5px; line-height: 1.6; }
+  </style>
+
+  
+</head>
+<body>
+  <div class="container">
+    <h1>ماشین حساب پمپ و فیلتر استخر ⚙️</h1>
+    <p>برای انتخاب پمپ و فیلتر مناسب، حجم استخر و نرخ چرخش مورد نظر (تعداد ساعتی که آب باید کاملاً تصفیه شود) را وارد کنید.</p>
+
+    <div class="input-group">
+        <label for="volume">حجم استخر (متر مکعب):</label>
+        <input type="number" id="volume" placeholder="مثلاً 60" oninput="calculatePumpAndFilter()">
+    </div>
+
+    <div class="input-group">
+        <label for="turnoverHours">نرخ چرخش آب (ساعت):</label>
+        <input type="number" id="turnoverHours" placeholder="مثلاً 8" oninput="calculatePumpAndFilter()">
+    </div>
+
+    <div class="results" id="pumpFilterResults">
+        <h2>نتایج و توصیه‌ها:</h2>
+        <p>لطفاً مقادیر را وارد کنید.</p>
+    </div>
+</div>
+
+  <script>
+    function calculatePumpAndFilter() {
+        const volume = parseFloat(document.getElementById('volume').value);
+        const turnoverHours = parseFloat(document.getElementById('turnoverHours').value);
+        const resultsDiv = document.getElementById('pumpFilterResults');
+        
+        let resultsText = "";
+
+        if (isNaN(volume) || volume <= 0 || isNaN(turnoverHours) || turnoverHours <= 0) {
+            resultsText = "لطفاً مقادیر را به درستی وارد کنید.";
+            resultsDiv.innerHTML = `<h2>نتایج و توصیه‌ها:</h2><p>${resultsText}</p>`;
+            return;
+        }
+
+        // Calculate flow rate
+        const flowRateCubicMeters = volume / turnoverHours;
+        const flowRateLiters = flowRateCubicMeters * 1000 / 60; // L/min
+
+        // Suggest pump power based on volume and flow rate
+        let pumpHP = '1 اسب بخار (HP)';
+        if (flowRateCubicMeters > 10) {
+            pumpHP = '1.5 اسب بخار (HP)';
+        }
+        if (flowRateCubicMeters > 15) {
+            pumpHP = '2 اسب بخار (HP)';
+        }
+
+        // Suggest filter size based on flow rate
+        let filterSize = 'کوچک (برای استخرهای کمتر از ۵۰ متر مکعب)';
+        if (volume > 50 && volume <= 100) {
+            filterSize = 'متوسط (برای استخرهای ۵۰ تا ۱۰۰ متر مکعب)';
+        }
+        if (volume > 100) {
+            filterSize = 'بزرگ (برای استخرهای بالای ۱۰۰ متر مکعب)';
+        }
+
+        resultsText += `<p>حجم استخر: <strong>${volume}</strong> متر مکعب</p>`;
+        resultsText += `<p>نرخ چرخش آب: <strong>${turnoverHours}</strong> ساعت</p>`;
+        resultsText += `<hr>`;
+        resultsText += `<p>دبی پمپ مورد نیاز: <strong>${flowRateCubicMeters.toFixed(2)}</strong> متر مکعب بر ساعت</p>`;
+        resultsText += `<p>قدرت پمپ پیشنهادی: <strong>${pumpHP}</strong></p>`;
+        resultsText += `<p>سایز فیلتر پیشنهادی: <strong>${filterSize}</strong></p>`;
+        
+        resultsDiv.innerHTML = `<h2>نتایج و توصیه‌ها:</h2>${resultsText}`;
+    }
+  </script>
+</body>
+</html>
